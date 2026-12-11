@@ -13,7 +13,7 @@ Optional env vars: `PORT`, `HOST`, `WALLET_DB`.
 
 ## Deploy
 
-Live: _add your Render URL here_
+Live: https://wallet-api-3hql.onrender.com (free tier: the first request after a quiet spell can take ~30–50 s to wake it)
 
 [render.yaml](render.yaml) deploys it on Render's free tier (New → Blueprint → pick this repo). On the free tier the disk is temporary, so the SQLite data resets when the service redeploys or restarts after sleeping. Keeping data needs a paid persistent disk (set `WALLET_DB` to a path on it) or a move to Postgres.
 
