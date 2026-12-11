@@ -75,6 +75,11 @@ class CoreTests(ApiTestCase):
         self.assertEqual(status, 201)
         self.assertEqual(self.balance(a), 0)
 
+    def test_root_describes_the_service(self):
+        status, body, _ = self.call("GET", "/")
+        self.assertEqual(status, 200)
+        self.assertEqual(body["service"], "wallet-api")
+
     def test_bad_input_is_rejected(self):
         a, b = self.new_account(deposit=1_000), self.new_account()
         for amount in (0, -5, 1.5, "100", True, None):

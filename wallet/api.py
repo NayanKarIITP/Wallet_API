@@ -4,6 +4,7 @@ POST /accounts                      {"name": "..."}               -> 201 account
 POST /accounts/{id}/deposits        {"amount": 5000}              -> 201 deposit
 POST /transfers                     {"from": id, "to": id, "amount": 100} -> 201 transfer
 GET  /accounts/{id}                                               -> 200 account (balance in paise)
+GET  /                                                            -> 200 service info
 
 Any POST may send an `Idempotency-Key` header; a repeat replays the first result
 (with header `Idempotent-Replayed: true`).
@@ -52,6 +53,17 @@ def make_handler(wallet: Wallet):
 
         def do_GET(self):
             try:
+                if self.path == "/":
+                    return self._send(200, {
+                        "service": "wallet-api",
+                        "amounts": "integer paise",
+                        "endpoints": [
+                            "POST /accounts",
+                            "POST /accounts/{id}/deposits",
+                            "POST /transfers",
+                            "GET /accounts/{id}",
+                        ],
+                    })
                 m = ACCOUNT.match(self.path)
                 if not m:
                     return self._send(404, {"error": "not_found", "message": "no such route"})

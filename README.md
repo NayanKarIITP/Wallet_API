@@ -6,10 +6,16 @@ A small wallet service. Accounts hold a balance in **paise** (integers only, nev
 
 ```bash
 python app.py                 # serves http://127.0.0.1:8000, data in ./wallet.db
-python -m unittest -v         # 11 tests, ~10 s
+python -m unittest -v         # 12 tests, ~13 s
 ```
 
 Optional env vars: `PORT`, `HOST`, `WALLET_DB`.
+
+## Deploy
+
+Live: _add your Render URL here_
+
+[render.yaml](render.yaml) deploys it on Render's free tier (New → Blueprint → pick this repo). On the free tier the disk is temporary, so the SQLite data resets when the service redeploys or restarts after sleeping. Keeping data needs a paid persistent disk (set `WALLET_DB` to a path on it) or a move to Postgres.
 
 ## API
 
